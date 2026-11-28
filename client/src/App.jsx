@@ -1,174 +1,151 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import { Link, Route, Routes } from 'react-router-dom'
+import { Button } from '@/components/ui/button'
+import SiteFooter from '@/components/site-footer'
+import SiteHeader from '@/components/site-header'
+import { LoginPage, RegisterPage } from '@/pages/auth'
+import FeaturesPage from '@/pages/features'
+import Home from '@/pages/home'
+import InfoPage from '@/pages/info-page'
+import TasksPage from '@/pages/tasks'
 
-const cardLink =
-  'flex items-center gap-2 rounded-md bg-black/[0.03] px-3 py-1.5 text-base text-gray-950 transition-shadow hover:shadow-md max-md:w-full max-md:justify-center dark:bg-white/5 dark:text-gray-100'
+function NotFound() {
+  return (
+    <section className="mx-auto flex w-full max-w-6xl flex-col items-center px-6 py-32 text-center">
+      <p className="text-xs font-semibold tracking-[0.2em] text-primary uppercase">
+        404
+      </p>
+      <h1 className="mt-3 text-4xl font-semibold tracking-tight">
+        Page not found
+      </h1>
+      <p className="mt-4 max-w-md text-muted-foreground">
+        The page you&rsquo;re looking for doesn&rsquo;t exist or has been
+        moved.
+      </p>
+      <Button asChild className="mt-8 rounded-full">
+        <Link to="/">Back to home</Link>
+      </Button>
+    </section>
+  )
+}
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <main className="mx-auto flex min-h-svh w-full max-w-[1126px] flex-col border-x border-gray-200 text-center dark:border-gray-700">
-      <section className="flex flex-1 flex-col items-center justify-center gap-6 px-5 py-8">
-        <div className="relative">
-          <img
-            src={heroImg}
-            width="170"
-            height="179"
-            className="relative z-0 mx-auto w-[170px]"
-            alt=""
-          />
-          <img
-            src={reactLogo}
-            className="absolute inset-x-0 top-[34px] z-10 mx-auto h-7 [transform:perspective(2000px)_rotateZ(300deg)_rotateX(44deg)_rotateY(39deg)_scale(1.4)]"
-            alt="React logo"
-          />
-          <img
-            src={viteLogo}
-            className="absolute inset-x-0 top-[107px] z-0 mx-auto h-[26px] [transform:perspective(2000px)_rotateZ(300deg)_rotateX(40deg)_rotateY(39deg)_scale(0.8)]"
-            alt="Vite logo"
-          />
-        </div>
-
-        <div>
-          <h1 className="my-8 text-[56px] font-medium tracking-[-1.68px] text-gray-950 max-md:text-4xl dark:text-gray-100">
-            Get started
-          </h1>
-          <p className="text-gray-500 dark:text-gray-400">
-            Edit{' '}
-            <code className="rounded bg-gray-100 px-2 py-1 font-mono text-[15px] text-gray-950 dark:bg-gray-800 dark:text-gray-100">
-              src/App.jsx
-            </code>{' '}
-            and save to test{' '}
-            <code className="rounded bg-gray-100 px-2 py-1 font-mono text-[15px] text-gray-950 dark:bg-gray-800 dark:text-gray-100">
-              HMR
-            </code>
-          </p>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => setCount((count) => count + 1)}
-          className="mb-6 inline-flex rounded-md border-2 border-transparent bg-purple-500/10 px-2.5 py-1 font-mono text-base text-purple-600 transition-colors hover:border-purple-500/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-600 dark:bg-purple-400/15 dark:text-purple-400"
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <section className="flex flex-col border-t border-gray-200 text-left max-md:text-center dark:border-gray-700 md:flex-row">
-        <div className="flex-1 border-b border-gray-200 p-8 dark:border-gray-700 md:border-b-0 md:border-r">
-          <svg
-            className="mb-4 size-[22px]"
-            role="presentation"
-            aria-hidden="true"
-          >
-            <use href="/icons.svg#documentation-icon" />
-          </svg>
-          <h2 className="mb-2 text-2xl font-medium tracking-tight text-gray-950 dark:text-gray-100">
-            Documentation
-          </h2>
-          <p className="text-gray-500 dark:text-gray-400">
-            Your questions, answered
-          </p>
-          <ul className="mt-8 flex list-none flex-wrap gap-2 p-0 max-md:justify-center">
-            <li className="max-md:basis-[calc(50%-8px)]">
-              <a href="https://vite.dev/" target="_blank" className={cardLink}>
-                <img className="h-[18px]" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li className="max-md:basis-[calc(50%-8px)]">
-              <a href="https://react.dev/" target="_blank" className={cardLink}>
-                <img className="h-[18px]" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <div className="flex-1 p-8">
-          <svg
-            className="mb-4 size-[22px]"
-            role="presentation"
-            aria-hidden="true"
-          >
-            <use href="/icons.svg#social-icon" />
-          </svg>
-          <h2 className="mb-2 text-2xl font-medium tracking-tight text-gray-950 dark:text-gray-100">
-            Connect with us
-          </h2>
-          <p className="text-gray-500 dark:text-gray-400">
-            Join the Vite community
-          </p>
-          <ul className="mt-8 flex list-none flex-wrap gap-2 p-0 max-md:justify-center">
-            <li className="max-md:basis-[calc(50%-8px)]">
-              <a
-                href="https://github.com/vitejs/vite"
-                target="_blank"
-                className={cardLink}
+    <div className="flex min-h-svh flex-col bg-background">
+      <SiteHeader />
+      <main className="flex-1">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/features" element={<FeaturesPage />} />
+          <Route path="/tasks" element={<TasksPage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+          <Route
+            path="/about"
+            element={
+              <InfoPage
+                title="About Workly"
+                description="An intelligent, AI-powered workspace that helps teams manage projects, organize tasks, collaborate efficiently and automate everyday workflows from a single platform."
               >
-                <svg
-                  className="size-[18px] dark:invert dark:brightness-200"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon" />
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li className="max-md:basis-[calc(50%-8px)]">
-              <a
-                href="https://chat.vite.dev/"
-                target="_blank"
-                className={cardLink}
+                <p className="mt-4 leading-relaxed text-muted-foreground">
+                  Unlike traditional task management tools, Workly integrates
+                  AI capabilities that understand workspace context and help
+                  you perform operations using natural language — create
+                  tasks, assign responsibilities, summarize project progress,
+                  identify blockers and receive actionable recommendations.
+                </p>
+              </InfoPage>
+            }
+          />
+          <Route
+            path="/pricing"
+            element={
+              <InfoPage
+                title="Pricing"
+                description="Simple pricing for teams of every size. Start free, upgrade when your team grows."
               >
-                <svg
-                  className="size-[18px] dark:invert dark:brightness-200"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon" />
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li className="max-md:basis-[calc(50%-8px)]">
-              <a href="https://x.com/vite_js" target="_blank" className={cardLink}>
-                <svg
-                  className="size-[18px] dark:invert dark:brightness-200"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon" />
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li className="max-md:basis-[calc(50%-8px)]">
-              <a
-                href="https://bsky.app/profile/vite.dev"
-                target="_blank"
-                className={cardLink}
+                <p className="mt-4 leading-relaxed text-muted-foreground">
+                  Detailed plans are on the way. In the meantime, you can{' '}
+                  <Link
+                    to="/register"
+                    className="font-medium text-primary hover:underline"
+                  >
+                    create a free workspace
+                  </Link>{' '}
+                  and try everything Workly has to offer.
+                </p>
+              </InfoPage>
+            }
+          />
+          <Route
+            path="/resources"
+            element={
+              <InfoPage
+                title="Resources"
+                description="Guides, documentation and best practices for getting the most out of Workly."
               >
-                <svg
-                  className="size-[18px] dark:invert dark:brightness-200"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon" />
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="h-22 border-t border-gray-200 max-md:h-12 dark:border-gray-700" />
-    </main>
+                <p className="mt-4 leading-relaxed text-muted-foreground">
+                  The resource library is coming soon. Explore the{' '}
+                  <Link
+                    to="/features"
+                    className="font-medium text-primary hover:underline"
+                  >
+                    features overview
+                  </Link>{' '}
+                  to see what&rsquo;s possible today.
+                </p>
+              </InfoPage>
+            }
+          />
+          <Route
+            path="/contact"
+            element={
+              <InfoPage
+                title="Contact"
+                description="Questions, feedback or just want to say hello? We'd love to hear from you."
+              >
+                <p className="mt-4 leading-relaxed text-muted-foreground">
+                  Reach us any time at{' '}
+                  <span className="font-medium text-foreground">
+                    hello@workly.app
+                  </span>
+                  .
+                </p>
+              </InfoPage>
+            }
+          />
+          <Route
+            path="/privacy"
+            element={
+              <InfoPage
+                title="Privacy Policy"
+                description="Workly respects your privacy. This page will outline how data is collected and used."
+              >
+                <p className="mt-4 leading-relaxed text-muted-foreground">
+                  The full policy will be published before the product
+                  launches.
+                </p>
+              </InfoPage>
+            }
+          />
+          <Route
+            path="/terms"
+            element={
+              <InfoPage
+                title="Terms of Service"
+                description="The terms that govern the use of Workly."
+              >
+                <p className="mt-4 leading-relaxed text-muted-foreground">
+                  The full terms will be published before the product
+                  launches.
+                </p>
+              </InfoPage>
+            }
+          />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+      <SiteFooter />
+    </div>
   )
 }
 

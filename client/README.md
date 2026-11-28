@@ -1,16 +1,68 @@
-# React + Vite
+# Workly — Client
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The web client for **Workly**, an AI-powered team workspace and task
+management platform. This app contains the marketing site and the
+interactive UI shell of the product.
 
-Currently, two official plugins are available:
+The home screen is built to match the design reference in
+[`ui/homescreen.png`](../ui/homescreen.png) (see [`docs/goal.md`](../docs/goal.md)
+and [`docs/screens.md`](../docs/screens.md) for the product vision and the
+planned screen inventory).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Stack
 
-## React Compiler
+- **React 19** + **Vite**
+- **Tailwind CSS v4** (via `@tailwindcss/vite`, themed with CSS variables)
+- **shadcn/ui** components (Radix UI + `class-variance-authority`, in `src/components/ui`)
+- **React Router** for client-side navigation
+- **lucide-react** for icons
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Getting started
 
-## Expanding the ESLint configuration
+```bash
+npm install
+npm run dev       # start the dev server
+npm run build     # production build (outputs to dist/)
+npm run preview   # preview the production build
+npm run lint      # run ESLint
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Pages
+
+| Route       | Page                                                   |
+| ----------- | ------------------------------------------------------ |
+| `/`         | Home — hero, features, how it works, CTA (per design) |
+| `/features` | Feature overview                                       |
+| `/tasks`    | Task list (interactive — click a task to toggle it)   |
+| `/about`    | About Workly                                           |
+| `/pricing`  | Pricing (placeholder)                                  |
+| `/resources`| Resources (placeholder)                                 |
+| `/contact`  | Contact (placeholder)                                  |
+| `/privacy`  | Privacy policy (placeholder)                            |
+| `/terms`    | Terms of service (placeholder)                         |
+| `/login`    | Log in (demo form)                                     |
+| `/register` | Create a workspace (demo form)                         |
+
+## Project structure
+
+```
+src/
+  components/
+    ui/              # shadcn/ui primitives (button, card, badge, input, …)
+    dashboard-mock.jsx  # hero product preview (sidebar + stats + tasks)
+    site-header.jsx     # top navigation (desktop + mobile sheet)
+    site-footer.jsx     # footer links + copyright
+    logo.jsx            # Workly logo
+  lib/
+    data.js          # shared content (features, steps, stats, tasks)
+    utils.js         # cn() helper
+  pages/             # route pages
+  index.css          # Tailwind + shadcn theme tokens (Workly palette)
+```
+
+## Theming
+
+Colors are defined as CSS variables in `src/index.css` (cream background,
+forest-green primary, mint and sage accents) and consumed through Tailwind
+via shadcn's token system (`bg-primary`, `text-muted-foreground`, …). Adjust
+the variables in `:root` to restyle the whole app.
